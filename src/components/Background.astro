@@ -1,0 +1,36 @@
+---
+import { education, experience } from '../data/research';
+---
+
+<section id="background" class="section wrap scroll-mt-24" aria-labelledby="background-heading">
+  <div class="section-head">
+    <p class="kicker">Background</p>
+    <h2 id="background-heading" class="h-section">Education and experience</h2>
+  </div>
+
+  <div class="cv">
+    <article class="edu panel" data-reveal>
+      <p class="mono cv-kicker">Education</p>
+      <h3 class="cv-title">{education.school}</h3>
+      <p class="cv-sub">{education.degree}</p>
+      <dl class="edu-facts">
+        <div><dt class="mono">Period</dt><dd>{education.period}</dd></div>
+        <div><dt class="mono">CGPA</dt><dd>{education.cgpa} <span class="text-mute">(≈ {education.cgpa4})</span></dd></div>
+      </dl>
+      <p class="edu-note">{education.note}</p>
+    </article>
+
+    <ol class="exp" data-reveal>
+      {
+        experience.map((e) => (
+          <li class="exp-item">
+            <p class="mono exp-period">{e.period}</p>
+            <h3 class="cv-title">{e.title}</h3>
+            <p class="exp-org">{e.org}</p>
+            <p class="exp-body">{e.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

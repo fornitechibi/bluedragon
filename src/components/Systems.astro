@@ -1,0 +1,33 @@
+---
+import { systems } from '../data/research';
+---
+
+<section id="systems" class="section wrap scroll-mt-24" aria-labelledby="systems-heading">
+  <div class="section-head">
+    <p class="kicker">Research systems</p>
+    <h2 id="systems-heading" class="h-section">Systems I build to test the ideas</h2>
+    <p class="lede">
+      Security research is only as good as its tooling. These projects are how I study the layers I audit, and how I test whether an agent can be trusted with a finding.
+    </p>
+  </div>
+
+  <div class="systems-grid">
+    {
+      systems.map((s) => {
+        const Tag = s.href ? 'a' : 'div';
+        return (
+          <Tag class:list={['system', s.href && 'is-link']} style={`--h: var(--color-${s.hue})`} href={s.href} rel={s.href ? 'noopener' : undefined}>
+            <p class="mono system-stack">{s.stack}</p>
+            <h3 class="system-name">
+              {s.name}
+              {s.href && (
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              )}
+            </h3>
+            <p class="system-body">{s.body}</p>
+          </Tag>
+        );
+      })
+    }
+  </div>
+</section>

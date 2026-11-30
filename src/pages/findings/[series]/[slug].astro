@@ -39,7 +39,15 @@ const sevClass = { Critical: 'sev-crit', High: 'sev-high', Medium: 'sev-med', Lo
 const toc = headings.filter((h) => h.depth === 2);
 ---
 
-<Base title={`${data.title} | ${profile.handle}`} description={data.lede} progress>
+<Base
+  title={`${data.title} | ${profile.handle}`}
+  description={data.lede}
+  image={`/og/${findingHref(series, entry.id).replace(/^\//, '')}.png`}
+  imageAlt={`${data.severity} severity technical report on ${meta.product}: ${data.title}`}
+  type="article"
+  published={data.date}
+  progress
+>
   <Nav />
   <main id="main" class="wrap pb-24 pt-12 sm:pt-16">
     <p class="text-sm text-mute">

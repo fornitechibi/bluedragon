@@ -1,0 +1,39 @@
+---
+import { trajectory, directions } from '../data/research';
+---
+
+<section id="trajectory" class="section wrap scroll-mt-24" aria-labelledby="trajectory-heading">
+  <div class="section-head">
+    <p class="kicker">Trajectory</p>
+    <h2 id="trajectory-heading" class="h-section">From contest audits to doctoral research</h2>
+  </div>
+
+  <ol class="timeline" data-reveal>
+    <span class="tl-line" aria-hidden="true"></span>
+    {
+      trajectory.map((t, i) => (
+        <li class:list={['tl-item', 'next' in t && t.next && 'is-next']} style={`--h: var(--color-${t.hue}); --i:${i}`}>
+          <p class="mono tl-year">{t.year}</p>
+          <span class="tl-node" aria-hidden="true"></span>
+          <h3 class="tl-title">{t.title}</h3>
+          <p class="tl-lines">{t.lines.map((l) => <span class="block">{l}</span>)}</p>
+        </li>
+      ))
+    }
+  </ol>
+
+  <h3 class="h-sub mt-14">Candidate doctoral directions</h3>
+  <ol class="directions">
+    {
+      directions.map((d, i) => (
+        <li class="direction">
+          <span class="mono dir-n">0{i + 1}</span>
+          <div>
+            <p class="dir-t">{d.title}</p>
+            <p class="dir-b">{d.body}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>

@@ -10,6 +10,8 @@ const products = new Set(advisories.flatMap((a) => a.affected.map((p) => `${p.pr
 ---
 
 <Base
+  image="/og/advisories.png"
+  imageAlt="Credited CVEs by Shibi Kishore N"
   title={`Credited CVEs | ${profile.handle}`}
   description={`Vendor advisories crediting ${profile.name}: ${advisories.map((a) => `${a.id} (${a.title})`).join('; ')}.`}
 >

@@ -37,7 +37,15 @@ const toc = [
 ];
 ---
 
-<Base title={`${a.id}: ${a.title} | ${profile.handle}`} description={`${a.id}. ${a.description} Credited to ${profile.name}.`} progress>
+<Base
+  title={`${a.id}: ${a.title} | ${profile.handle}`}
+  description={`${a.id}. ${a.description} Credited to ${profile.name}.`}
+  image={`/og/advisories/${a.slug}.png`}
+  imageAlt={`${a.id}: ${a.title}, CVSS ${a.cvss.base}, credited to ${profile.name}`}
+  type="article"
+  published={new Date(`${a.released}T12:00:00Z`)}
+  progress
+>
   <Nav />
   <main id="main" class="wrap pb-24 pt-12 sm:pt-16">
     <p class="text-sm text-mute">

@@ -1,0 +1,88 @@
+---
+import { abstract, areas, method } from '../data/research';
+---
+
+<section id="research" class="section wrap scroll-mt-24" aria-labelledby="research-heading">
+  <div class="section-head">
+    <p class="kicker">Abstract</p>
+    <h2 id="research-heading" class="h-section">Where distributed systems break, and how to prove it</h2>
+  </div>
+
+  <blockquote class="abstract" data-reveal>
+    {abstract.map((p) => <p>{p}</p>)}
+  </blockquote>
+
+  <div class="areas" data-reveal>
+    {
+      areas.map((a, i) => (
+        <article class="area" style={`--h: var(--color-${a.hue}); --i:${i}`}>
+          <div class="area-icon" aria-hidden="true">
+            {a.id === 'security' && (
+              <svg viewBox="-40 -48 80 96">
+                <clipPath id="sh"><path d="M0,-40 L33,-27 V3 C33,24 17,36 0,44 C-17,36 -33,24 -33,3 V-27 Z" /></clipPath>
+                <path d="M0,-40 L33,-27 V3 C33,24 17,36 0,44 C-17,36 -33,24 -33,3 V-27 Z" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" />
+                <g clip-path="url(#sh)"><rect class="i-sweep" x="-34" y="-44" width="68" height="14" fill="currentColor" fill-opacity=".35" /></g>
+                <circle cx="0" cy="-8" r="7.5" fill="none" stroke="currentColor" stroke-width="2.4" />
+                <path d="M0,-0.5 V16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+              </svg>
+            )}
+            {a.id === 'blockchain' && (
+              <svg viewBox="-62 -40 124 80">
+                {[-54, -13, 28].map((x, j) => (
+                  <g class="i-blk" style={`--j:${j}`}>
+                    <rect x={x} y="-15" width="30" height="30" rx="6" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="2.2" />
+                    <path d={`M${x + 8},-5 H${x + 22} M${x + 8},3 H${x + 18}`} stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  </g>
+                ))}
+                <path class="i-link" d="M-22,0 H-15 M19,0 H26" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+              </svg>
+            )}
+            {a.id === 'agents' && (
+              <svg viewBox="-52 -42 104 84">
+                {[[-44, [-22, 0, 22]], [0, [-33, -11, 11, 33]], [44, [-14, 14]]].flatMap(([x, ys], li, layers) =>
+                  li < 2
+                    ? (ys as number[]).flatMap((y1) =>
+                        ((layers[li + 1][1]) as number[]).map((y2) => (
+                          <line x1={x as number} y1={y1} x2={layers[li + 1][0] as number} y2={y2} stroke="currentColor" stroke-opacity=".28" />
+                        )),
+                      )
+                    : [],
+                )}
+                {[[-44, [-22, 0, 22]], [0, [-33, -11, 11, 33]], [44, [-14, 14]]].flatMap(([x, ys], li) =>
+                  (ys as number[]).map((y, k) => <circle class="i-nn" style={`--j:${li * 4 + k}`} cx={x as number} cy={y} r="5.2" fill="currentColor" />),
+                )}
+              </svg>
+            )}
+          </div>
+          <p class="mono area-kicker">Research area 0{i + 1}</p>
+          <h3 class="area-title">{a.title}</h3>
+          <ul class="area-topics">{a.topics.map((t) => <li>{t}</li>)}</ul>
+          <p class="area-q">{a.question}</p>
+          <p class="area-ev"><span class="mono">Evidence</span> {a.evidence}</p>
+        </article>
+      ))
+    }
+  </div>
+
+  <figure class="method" data-reveal>
+    <figcaption>
+      <span class="font-semibold">Method.</span>
+      <span class="text-mute">
+        The loop I apply to manual audits and to my agent systems alike. A claim reaches a report only after a minimal proof of concept has been replayed in isolation; what the run teaches is written back for the next one.
+      </span>
+    </figcaption>
+    <ol class="method-steps">
+      {
+        method.map((m, i) => (
+          <li class:list={['m-step', 'gate' in m && m.gate && 'is-gate']} style={`--i:${i}`}>
+            <span class="mono m-n">{m.n}</span>
+            <span class="m-t">{m.title}</span>
+            <span class="m-b">{m.body}</span>
+            {'gate' in m && m.gate && <span class="mono m-gate">Gate: no replay, no claim</span>}
+          </li>
+        ))
+      }
+    </ol>
+    <p class="method-loop mono"><span>Knowledge compounds</span></p>
+  </figure>
+</section>

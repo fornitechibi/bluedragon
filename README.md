@@ -1,6 +1,6 @@
 # Bluedragon
 
-Personal site for **Shibi Kishore N** (Bluedragon): security researcher, AI agentic engineer, and former Cantina triager.
+Personal site for **Shibi Kishore N** (Bluedragon): prospective PhD researcher in systems security, blockchain and agentic AI; security researcher, AI agentic engineer, and former Cantina triager.
 
 Live at https://bluedragon.shibikishore5.workers.dev
 
@@ -20,7 +20,13 @@ npm run build
 npm run preview
 ```
 
-Edit copy, stats, and languages in `src/data/profile.ts`. Portrait source is `assets/Bluedragon-main.png` (served as `public/bluedragon.jpg`). Brand logos for the marquee live in `public/logos/` (copies also under `assets/logos/`).
+Edit headline stats, links, contests, and languages in `src/data/profile.ts`. The research narrative (abstract, research areas, method, systems, education, experience, trajectory) lives in `src/data/research.ts`; keep it in step with the GitHub profile README. Portrait source is `assets/Bluedragon-main.png` (served as `public/bluedragon.jpg`). Brand logos for the marquee live in `public/logos/` (copies also under `assets/logos/`).
+
+## Social cards and icons
+
+Every page gets its own 1200x630 card for X, LinkedIn, Slack and iMessage. They are generated at build time by `src/pages/og/[...slug].png.ts` (satori + resvg, layouts in `src/lib/og.ts`), so there is nothing to maintain by hand: add a finding or advisory and its card appears at `/og/<path>.png`. `Base.astro` sets `og:*` and `twitter:*` tags (large-image card, image alt text, `article:published_time` on reports); pass `image` and `imageAlt` to override. Check a link with the X Card Validator or LinkedIn Post Inspector after deploying; platforms cache old cards.
+
+Favicon sources are `public/favicon.svg` (the three-field network mark), plus `favicon-32.png`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png` and `icon-512.png`. Re-export the PNGs from the SVG if the mark changes.
 
 ## Credited CVEs
 

@@ -12,34 +12,27 @@ const links = [
 ---
 
 <section id="contact" class="section wrap scroll-mt-24" aria-labelledby="contact-heading">
-  <div class="panel overflow-hidden">
-    <div class="grid gap-10 p-6 sm:p-10 lg:grid-cols-12">
-      <div class="min-w-0 lg:col-span-7">
-        <p class="kicker">Contact</p>
-        <h2 id="contact-heading" class="h-section mt-4">Send me the code you are worried about</h2>
-        <p class="lede mt-4">
-          I take private security reviews and contest work, and I build AI agents: persistent memory, reliable tooling, and long-running autonomous systems. Independent and fully remote.
-        </p>
-        <a class="email-display mt-8 inline-block" href={`mailto:${profile.email}`}>{profile.email}</a>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a class="btn btn-primary" href={`mailto:${profile.email}`}>Write an email</a>
-          <button class="btn btn-ghost" type="button" data-copy={profile.email}>Copy address</button>
-        </div>
-        <ul class="mt-8 flex flex-wrap gap-2">
-          {links.map((l) => <li><a class="chip hover:border-frost/50 hover:text-fg" href={l.href} rel="noopener">{l.label}</a></li>)}
-        </ul>
-      </div>
-
-      <div class="min-w-0 lg:col-span-5">
-        <div class="pit h-full min-h-[15rem]" data-pit>
-          <canvas aria-hidden="true"></canvas>
-          <p class="pit-hint" data-pit-hint>Click to drop bytes. Hold to pour.</p>
-        </div>
-      </div>
+  <div class="contact panel" data-reveal>
+    <span class="contact-wave" aria-hidden="true">
+      <svg viewBox="0 0 1000 120" preserveAspectRatio="none">
+        <path class="cw cw1" d="M-250,60 C-125,20 -125,100 0,60 S125,20 250,60 S375,100 500,60 S625,20 750,60 S875,100 1000,60 S1125,20 1250,60 S1375,100 1500,60 S1625,20 1750,60" />
+        <path class="cw cw2" d="M-200,80 C-100,50 -100,110 0,80 S100,50 200,80 S300,110 400,80 S500,50 600,80 S700,110 800,80 S900,50 1000,80 S1100,110 1200,80 S1300,50 1400,80" />
+      </svg>
+    </span>
+    <p class="kicker">Contact</p>
+    <h2 id="contact-heading" class="h-section mt-4">Open to PhD supervision and research collaboration</h2>
+    <p class="lede mt-4">
+      I am looking for PhD supervisors and research groups in systems security, blockchain security and consensus, or autonomous agents. I also welcome collaboration, co-authorship and private security reviews.
+    </p>
+    <a class="email-display mt-8 inline-block" href={`mailto:${profile.email}`}>{profile.email}</a>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a class="btn btn-primary" href={`mailto:${profile.email}`}>Write an email</a>
+      <button class="btn btn-ghost" type="button" data-copy={profile.email}>Copy address</button>
     </div>
+    <ul class="mt-8 flex flex-wrap gap-2">
+      {links.map((l) => <li><a class="chip hover:border-frost/50 hover:text-fg" href={l.href} rel="noopener">{l.label}</a></li>)}
+    </ul>
   </div>
 </section>
 
 <Footer />
-
-<script src="../scripts/bytepit.ts"></script>

@@ -7,11 +7,11 @@ const at = (hash: string) => (isHome ? `#${hash}` : `/#${hash}`);
 
 // Page order. Only the two links marked `phone` show on small screens.
 const links = [
-  { label: 'Experience', href: at('experience'), section: 'experience' },
+  { label: 'Research', href: at('research'), section: 'research' },
   { label: 'CVEs', href: '/advisories', section: 'advisories', match: '/advisories', phone: true },
   { label: 'Findings', href: '/findings', section: 'findings', match: '/findings', phone: true },
-  { label: 'Record', href: at('record'), section: 'record' },
-  { label: 'Agents', href: at('agents'), section: 'agents' },
+  { label: 'Systems', href: at('systems'), section: 'systems' },
+  { label: 'Background', href: at('background'), section: 'background' },
   { label: 'Contact', href: at('contact'), section: 'contact' },
 ];
 ---
@@ -20,8 +20,8 @@ const links = [
   <div class="wrap">
     <div class="nav-shell">
       <a href="/" class="flex items-center gap-2.5 rounded-full pr-2 no-underline" aria-label={`${profile.handle} home`}>
-        <img src="/bluedragon.jpg" alt="" width="36" height="36" class="h-9 w-9 rounded-full border border-line-strong object-cover" />
-        <span class="hidden text-[0.98rem] font-[680] tracking-tight [font-stretch:112%] sm:inline">{profile.handle}</span>
+        <img src="/favicon.svg" alt="" width="34" height="34" class="h-[34px] w-[34px] rounded-[10px]" />
+        <span class="brand-name hidden sm:inline">{profile.handle}</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary" data-nav>
