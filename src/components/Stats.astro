@@ -5,11 +5,11 @@ import { advisories } from '../data/advisories';
 const reports = (await getCollection('findings')).length;
 
 const tiles = [
-  { label: 'nSLOC reviewed', value: 100, suffix: 'k+', hue: 'dragon' },
+  { label: 'nSLOC reviewed', value: 1, suffix: 'M+', hue: 'dragon' },
   { label: 'Validated findings', value: 100, suffix: '+', hue: 'sec' },
   { label: 'Microsoft-credited CVEs', value: advisories.length, suffix: '', hue: 'chain' },
   { label: 'Public technical reports', value: reports, suffix: '', hue: 'ai' },
-  { label: 'Reports triaged at Cantina', value: 5000, suffix: '+', hue: 'frost' },
+  { label: 'Bug bounty reports triaged', value: 5000, suffix: '+', hue: 'frost' },
 ];
 
 const fmt = (n: number) => n.toLocaleString('en-US');

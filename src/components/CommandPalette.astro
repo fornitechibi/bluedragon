@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { advisories, advisoryHref } from '../data/advisories';
 import { findingHref } from '../data/findings';
 import { profile } from '../data/profile';
+import { certifications } from '../data/certifications';
 
 const findings = (await getCollection('findings')).sort((a, b) => a.data.product.localeCompare(b.data.product));
 
@@ -14,7 +15,7 @@ const groups = [
       { label: 'Research interests', href: '/#research', hint: '' },
       { label: 'Credited CVEs', href: '/advisories', hint: `${advisories.length}` },
       { label: 'All findings', href: '/findings', hint: `${findings.length}` },
-      { label: 'Contest record', href: '/#record', hint: '' },
+      { label: 'All certifications', href: '/certifications', hint: `${certifications.length}` },
       { label: 'Research systems', href: '/#systems', hint: '' },
       { label: 'Education and experience', href: '/#background', hint: '' },
       { label: 'Trajectory', href: '/#trajectory', hint: '' },

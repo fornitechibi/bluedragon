@@ -1,0 +1,75 @@
+---
+// One credential as a rich card. Used on the homepage (featured) and on /certifications.
+import type { Certification } from '../data/certifications';
+import CertEmblem from './CertEmblem.astro';
+
+interface Props {
+  cert: Certification;
+  index?: number;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { cert: c, index = 0, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+---
+
+<li class="cert spot" style={`--h: var(--color-${c.hue}); --i:${index}`} data-spot>
+  <span class="cert-edge" aria-hidden="true"></span>
+  <span class="cert-sheen" aria-hidden="true"></span>
+  <article class="cert-inner" aria-labelledby={`cert-${c.id}`}>
+    <header class="cert-top">
+      <div class="min-w-0">
+        <p class="mono cert-kind">{c.kind}</p>
+        <p class="cert-issuer">{c.issuer}</p>
+      </div>
+
+      <div class="cert-seal" aria-hidden="true">
+        <svg class="seal-ring" viewBox="0 0 80 80">
+          <circle cx="40" cy="40" r="37" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"></circle>
+          <circle cx="40" cy="40" r="31" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.5"></circle>
+        </svg>
+        <span class="seal-core"><CertEmblem emblem={c.emblem} uid={c.id} /></span>
+      </div>
+    </header>
+
+    <Heading id={`cert-${c.id}`} class="cert-title">{c.title}</Heading>
+    <p class="cert-body">{c.body}</p>
+
+    <ul class="cert-skills" aria-label="Skills">
+      {c.skills.map((s) => <li>{s}</li>)}
+    </ul>
+
+    <footer class="cert-foot">
+      <dl class="cert-meta">
+        {
+          c.issued && (
+            <div>
+              <dt class="mono">Issued</dt>
+              <dd>{c.issued}</dd>
+            </div>
+          )
+        }
+        {
+          c.credentialId && (
+            <div>
+              <dt class="mono">Credential</dt>
+              <dd class="mono">{c.credentialId}</dd>
+            </div>
+          )
+        }
+        {
+          !c.issued && !c.credentialId && (
+            <div>
+              <dt class="mono">Status</dt>
+              <dd>Completed</dd>
+            </div>
+          )
+        }
+      </dl>
+      <a class="cert-verify" href={c.verify.href} rel="noopener" target="_blank">
+        {c.verify.label}
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </a>
+    </footer>
+  </article>
+</li>

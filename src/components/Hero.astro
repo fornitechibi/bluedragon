@@ -1,11 +1,17 @@
 ---
 import { profile } from '../data/profile';
 import { advisories } from '../data/advisories';
+import { areas, thesis } from '../data/research';
 import { networkSvg } from '../lib/network';
 
 const ids = advisories.map((a) => a.id);
 const art = networkSvg({ animate: true });
-const questions = ['Why do mature protocols still break?', 'Can agents prove their own findings?', 'Where does trust fail in distributed systems?'];
+const questions = [
+  'When a Rust task is cancelled, what happens to the work it started?',
+  'Which orderings of cancellation and completion corrupt state?',
+  'What contract would make that behaviour explicit and checkable?',
+];
+const words = profile.name.split(' ');
 ---
 
 <section class="hero wrap" aria-labelledby="hero-title">
@@ -15,30 +21,49 @@ const questions = ['Why do mature protocols still break?', 'Can agents prove the
       {profile.availability}
     </p>
 
-    <p class="hero-overline hero-rise" style="--d: 140ms">Prospective Ph.D. researcher</p>
-    <h1 id="hero-title" class="hero-name hero-rise" style="--d: 220ms">{profile.name}</h1>
-    <p class="hero-handle mono hero-rise" style="--d: 300ms">aka {profile.handle}</p>
-    <p class="hero-role hero-rise" style="--d: 380ms">Security researcher · Ex-Cantina triager · AI agentic engineer</p>
+    <p class="hero-overline hero-rise" style="--d: 140ms">Prospective Ph.D. researcher · Concurrency &amp; systems security</p>
 
-    <ul class="hero-chips hero-rise" style="--d: 460ms" aria-label="Research areas">
-      <li class="area-chip" style="--h: var(--color-sec)">Systems security</li>
-      <li class="area-chip" style="--h: var(--color-chain)">Blockchain</li>
-      <li class="area-chip" style="--h: var(--color-ai)">Agentic AI</li>
-    </ul>
+    <h1 id="hero-title" class="hero-name" aria-label={profile.name}>
+      {
+        words.map((w, i) => (
+          <span class="hn-mask" aria-hidden="true">
+            <span class="hn-word" style={`--d:${220 + i * 90}ms`}>{w}</span>
+          </span>
+        ))
+      }
+    </h1>
+    <p class="hero-handle mono hero-rise" style="--d: 460ms">aka {profile.handle}</p>
+    <p class="hero-role hero-rise" style="--d: 520ms">Security researcher · Ex-bug bounty triager · AI agentic engineer</p>
 
-    <p class="rq mono hero-rise" style="--d: 540ms" aria-label="Research questions">
-      <span class="rq-prompt" aria-hidden="true">&rsaquo;</span>
+    <div class="hero-thesis hero-rise" style="--d: 600ms">
+      <p class="mono hero-thesis-label">Proposed doctoral research</p>
+      <p class="hero-thesis-title">{thesis.title}</p>
+    </div>
+
+    <ol class="hero-chips hero-rise" style="--d: 680ms" aria-label="Research stages">
+      {
+        areas.map((a, i) => (
+          <li class="area-chip" style={`--h: var(--color-${a.hue}); --i:${i}`}>
+            <span class="mono chip-n">0{i + 1}</span>
+            {a.title}
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="rq hero-rise" style="--d: 740ms" aria-label="Research questions">
+      <span class="rq-prompt mono" aria-hidden="true">&rsaquo;</span>
       <span class="rq-stack">
         {questions.map((q, i) => <span class="rq-line" style={`--i:${i}`}>{q}</span>)}
       </span>
     </p>
 
-    <div class="hero-cta hero-rise" style="--d: 620ms">
+    <div class="hero-cta hero-rise" style="--d: 800ms">
       <a class="btn btn-primary" href="#research">Read the research</a>
       <a class="btn btn-ghost" href="#contact">Get in touch</a>
     </div>
 
-    <a href="/advisories" class="credit-pill hero-rise" style="--d: 700ms">
+    <a href="/advisories" class="credit-pill hero-rise" style="--d: 860ms">
       <span class="badge">MSRC</span>
       <span class="credit-text">
         <span>Credited by Microsoft for</span>

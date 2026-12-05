@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import CertCard from '../components/CertCard.astro';
+import CertEmblem from '../components/CertEmblem.astro';
+import { profile } from '../data/profile';
+import { certGroupOrder, certGroups, certifications, certIssuers } from '../data/certifications';
+
+// Newest first inside each group; undated entries after dated ones.
+const byGroup = certGroupOrder.map((g) => ({
+  id: g,
+  ...certGroups[g],
+  items: certifications
+    .filter((c) => c.group === g)
+    .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '')),
+}));
+
+const years = certifications.flatMap((c) => (c.date ? [Number(c.date.slice(0, 4))] : []));
+const since = Math.min(...years);
+const issuerVerified = certifications.filter((c) => !c.verify.href.includes('drive.google.com')).length;
+---
+
+<Base
+  image="/og/certifications.png"
+  imageAlt="Certifications held by Shibi Kishore N"
+  title={`Certifications | ${profile.handle}`}
+  description={`${certifications.length} security certifications held by ${profile.name}: blockchain and smart-contract security, defensive and cloud security, industry simulations and foundations.`}
+>
+  <Nav />
+  <main id="main" class="wrap pb-24 pt-14 sm:pt-20">
+    <div class="section-head">
+      <p class="kicker">Credentials</p>
+      <h1 class="display text-[clamp(2.6rem,7vw,5rem)]">Certifications</h1>
+      <p class="lede">
+        Training that sits under the research, from a first ethical-hacking camp to smart-contract auditing and formal verification. Every card links to the issuer's own check, or to the certificate itself where the issuer has no public verification page.
+      </p>
+    </div>
+
+    <dl class="report-meta grid-cols-2 sm:grid-cols-4">
+      <div><dt>Credentials</dt><dd class="text-2xl">{certifications.length}</dd></div>
+      <div><dt>Issuers</dt><dd class="text-2xl">{certIssuers}</dd></div>
+      <div><dt>Issuer-verified</dt><dd class="text-2xl">{issuerVerified}</dd></div>
+      <div><dt>Since</dt><dd class="text-2xl">{since}</dd></div>
+    </dl>
+
+    <nav class="jump mt-8" aria-label="Jump to group">
+      {
+        byGroup.map((g) => (
+          <a class="chip hover:border-frost/50 hover:text-fg" href={`#${g.id}`}>
+            {g.title}
+            <span class="opacity-60">{g.items.length}</span>
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="issuer-strip" aria-label="Issuers">
+      {
+        certifications.map((c) => (
+          <a class="issuer-dot" href={`#${c.group}`} title={`${c.title} · ${c.issuer}`} style={`--h: var(--color-${c.hue})`}>
+            <CertEmblem emblem={c.emblem} uid={`strip-${c.id}`} />
+          </a>
+        ))
+      }
+    </div>
+
+    {
+      byGroup.map((g, gi) => (
+        <section class="series scroll-mt-24" id={g.id} aria-labelledby={`${g.id}-heading`}>
+          <div class="series-head">
+            <div class="flex min-w-0 items-start gap-4">
+              <span class="series-logo mono cert-group-n">{String(gi + 1).padStart(2, '0')}</span>
+              <div class="min-w-0">
+                <h2 id={`${g.id}-heading`} class="h-sub">{g.title}</h2>
+                <p class="mt-2 max-w-2xl text-[0.95rem] leading-relaxed text-mute">{g.blurb}</p>
+              </div>
+            </div>
+            <p class="mono series-count">
+              {String(g.items.length).padStart(2, '0')} credential{g.items.length === 1 ? '' : 's'}
+            </p>
+          </div>
+          <ol class="certs certs-page" data-reveal>
+            {g.items.map((c, i) => (
+              <CertCard cert={c} index={i} headingLevel="h3" />
+            ))}
+          </ol>
+        </section>
+      ))
+    }
+  </main>
+  <Footer />
+</Base>

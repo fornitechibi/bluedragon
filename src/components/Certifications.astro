@@ -1,0 +1,25 @@
+---
+import { certifications, featuredCertifications } from '../data/certifications';
+import CertCard from './CertCard.astro';
+---
+
+<section id="certifications" class="section wrap scroll-mt-24" aria-labelledby="certifications-heading">
+  <div class="section-head">
+    <p class="kicker">Certifications</p>
+    <h2 id="certifications-heading" class="h-section">Certified training <em>along the way</em></h2>
+    <p class="lede">
+      Three of {certifications.length} credentials behind the work: offensive security fundamentals, Rust and Solana program development, and Microsoft's security stack. Each card links to its verification page.
+    </p>
+  </div>
+
+  <ol class="certs" data-reveal>
+    {featuredCertifications.map((c, i) => <CertCard cert={c} index={i} />)}
+  </ol>
+
+  <div class="f-more">
+    <a class="btn btn-ghost" href="/certifications">
+      All {certifications.length} certifications
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    </a>
+  </div>
+</section>

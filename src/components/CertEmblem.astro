@@ -1,0 +1,63 @@
+---
+// Issuer mark shown in the centre of a certification card's seal.
+import type { Emblem } from '../data/certifications';
+
+interface Props {
+  emblem: Emblem;
+  uid: string;
+}
+
+const { emblem, uid } = Astro.props;
+---
+
+{emblem === 'microsoft' && <img src="/logos/microsoft.svg" alt="" width="22" height="22" />}
+{emblem === 'google' && <img src="/logos/google.svg" alt="" width="24" height="24" />}
+{
+  emblem === 'solana' && (
+    <svg viewBox="0 0 32 26" width="25" height="21">
+      <defs>
+        <linearGradient id={`sol-${uid}`} x1="0" y1="26" x2="32" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#9945ff" />
+          <stop offset="1" stop-color="#14f195" />
+        </linearGradient>
+      </defs>
+      <path fill={`url(#sol-${uid})`} d="M6 0h26l-6 6H0zM0 10h26l6 6H6zM6 20h26l-6 6H0z" />
+    </svg>
+  )
+}
+{
+  emblem === 'hackingflix' && (
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#e3b95b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2.5 4 5.5v6c0 4.8 3.4 8.6 8 10 4.6-1.4 8-5.2 8-10v-6z" />
+      <path d="m8.5 10 2.5 2.2-2.5 2.2M13 15h3" />
+    </svg>
+  )
+}
+{
+  emblem === 'cyfrin' && (
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#4f8bff" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M12 2.5 4.5 5.4v6.2c0 4.6 3.1 8.2 7.5 9.9 4.4-1.7 7.5-5.3 7.5-9.9V5.4z" />
+      <path d="M15.2 9.2a4 4 0 1 0 0 5.6" stroke-linecap="round" />
+    </svg>
+  )
+}
+{
+  emblem === 'mastercard' && (
+    <svg viewBox="0 0 30 19" width="28" height="18">
+      <circle cx="9.5" cy="9.5" r="9.5" fill="#eb001b" />
+      <circle cx="20.5" cy="9.5" r="9.5" fill="#f79e1b" />
+      <path d="M15 2.1a9.5 9.5 0 0 1 0 14.8 9.5 9.5 0 0 1 0-14.8z" fill="#ff5f00" />
+    </svg>
+  )
+}
+{
+  emblem === 'cisco' && (
+    <svg viewBox="0 0 34 16" width="28" height="14" fill="#1ba0d7">
+      {[3, 7, 12, 7, 3, 7, 12, 7, 3].map((h, i) => (
+        <rect x={i * 3.8} y={14 - h} width="2" height={h} rx="1" />
+      ))}
+    </svg>
+  )
+}
+{emblem === 'anz' && <span class="emblem-word" style="color:#3a9ee0">ANZ</span>}
+{emblem === 'illinois' && <span class="emblem-word" style="color:#e2353b">IIT</span>}

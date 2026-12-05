@@ -21,7 +21,7 @@ const products = new Set(advisories.flatMap((a) => a.affected.map((p) => `${p.pr
       <p class="kicker">Vendor advisories</p>
       <h1 class="display text-[clamp(2.6rem,7vw,5rem)]">Credited CVEs</h1>
       <p class="lede">
-        Advisories where a vendor named {profile.name} as a finder. Each card links to the vendor's own record. The full advisory pages carry the attack vector, fixed builds, and acknowledgement.
+        Advisories where a vendor named {profile.name} as a finder. Each entry links to the vendor's own record. The full advisory pages carry the attack vector, fixed builds, and acknowledgement.
       </p>
     </div>
 
@@ -32,9 +32,9 @@ const products = new Set(advisories.flatMap((a) => a.affected.map((p) => `${p.pr
       <div><dt>Product builds fixed</dt><dd class="text-2xl">{products}</dd></div>
     </dl>
 
-    <div class="grid gap-5 md:grid-cols-2">
-      {advisories.map((a) => <AdvisoryCard advisory={a} headingLevel="h2" />)}
-    </div>
+    <ol class="adv-list" data-reveal>
+      {advisories.map((a, i) => <AdvisoryCard advisory={a} index={i} headingLevel="h2" />)}
+    </ol>
   </main>
   <Footer />
 </Base>

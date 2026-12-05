@@ -1,43 +1,49 @@
 ---
-import { advisoryHref, type Advisory } from '../data/advisories';
+import { advisoryHref, formatDate, type Advisory } from '../data/advisories';
 import CvssDial from './CvssDial.astro';
 
 interface Props {
   advisory: Advisory;
+  index?: number;
   headingLevel?: 'h2' | 'h3';
 }
 
-const { advisory: a, headingLevel = 'h3' } = Astro.props;
+const { advisory: a, index = 0, headingLevel = 'h3' } = Astro.props;
 const Heading = headingLevel;
 ---
 
-<article class="panel spot adv" aria-labelledby={`${a.slug}-title`} data-spot>
-  <div class="min-w-0">
-    <div class="flex items-center gap-2">
-      <img src="/logos/microsoft.svg" alt="" width="16" height="16" class="h-4 w-4" />
-      <span class="text-sm text-mute">Microsoft Security Response Center</span>
+<li class="adv-row spot" style={`--i:${index}`} data-spot>
+  <article class="adv-grid" aria-labelledby={`${a.slug}-title`}>
+    <div class="adv-lead">
+      <p class="mono adv-n">{String(index + 1).padStart(2, '0')}</p>
+      <p class="adv-id">{a.id}</p>
+      <p class="adv-src">
+        <img src="/logos/microsoft.svg" alt="" width="14" height="14" />
+        MSRC · {formatDate(a.released)}
+      </p>
     </div>
 
-    <p class="adv-id mt-4">{a.id}</p>
-    <Heading id={`${a.slug}-title`} class="mt-1.5 text-[1.05rem] font-[650] leading-snug tracking-tight [font-stretch:104%]">
-      {a.title}
-    </Heading>
-
-    <div class="mt-3 flex flex-wrap gap-2">
-      <span class="sev sev-important">{a.severity}</span>
-      <span class="chip">{a.impact}</span>
+    <div class="adv-body min-w-0">
+      <Heading id={`${a.slug}-title`} class="adv-title">
+        <a href={advisoryHref(a)}>{a.title}</a>
+      </Heading>
+      <p class="adv-desc">{a.description}</p>
+      <div class="adv-chips">
+        <span class="sev sev-important">{a.severity}</span>
+        <span class="chip">{a.impact}</span>
+        <span class="chip"><span class="mono">{a.cwe.id}</span> {a.cwe.name}</span>
+      </div>
+      <div class="adv-links">
+        <a class="btn btn-primary" href={a.links.vendor} rel="noopener">
+          Verify on MSRC
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+        <a class="btn btn-ghost" href={advisoryHref(a)}>Full advisory</a>
+      </div>
     </div>
-  </div>
 
-  <div class="adv-dial">
-    <CvssDial score={a.cvss.base} size="sm" />
-  </div>
-
-  <div class="adv-links">
-    <a class="btn btn-primary" href={a.links.vendor} rel="noopener">
-      Verify on MSRC
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-    </a>
-    <a class="btn btn-ghost" href={advisoryHref(a)}>Full advisory</a>
-  </div>
-</article>
+    <div class="adv-dial">
+      <CvssDial score={a.cvss.base} size="sm" />
+    </div>
+  </article>
+</li>

@@ -21,10 +21,10 @@ const cveList = advisories.map((a) => a.id).join(' and ');
 
 const {
   title = `${profile.name} (${profile.handle}) | Prospective PhD researcher`,
-  description = `Prospective PhD researcher in systems security, blockchain and agentic AI. Credited by Microsoft for ${cveList}. ${reports} public technical reports, ${profile.findings} validated findings, ${profile.triaged} reports triaged at Cantina.`,
+  description = `Prospective PhD researcher in concurrency and systems security. Credited by Microsoft for ${cveList}. ${reports} public technical reports, ${profile.findings} validated findings, ${profile.triaged} bug bounty reports triaged.`,
   progress = false,
   image = '/og/home.png',
-  imageAlt = `${profile.name} (${profile.handle}), prospective PhD researcher in systems security, blockchain and agentic AI.`,
+  imageAlt = `${profile.name} (${profile.handle}), prospective PhD researcher in concurrency and systems security.`,
   type = 'website',
   published,
 } = Astro.props;
@@ -77,12 +77,12 @@ const xHandle = '@shibi_kishore';
       name: profile.name,
       alternateName: profile.handle,
       jobTitle: 'Security researcher and AI agentic engineer',
-      description: 'Prospective PhD researcher in systems security, blockchain and agentic AI.',
+      description: 'Prospective PhD researcher in concurrency and systems security: cancellation correctness in asynchronous Rust systems.',
       email: `mailto:${profile.email}`,
       url: Astro.site?.href,
       image: new URL('/bluedragon.jpg', Astro.site).href,
       alumniOf: { '@type': 'CollegeOrUniversity', name: 'Vellore Institute of Technology' },
-      knowsAbout: ['Systems security', 'Blockchain security', 'Consensus protocols', 'QUIC', 'Agentic AI'],
+      knowsAbout: ['Concurrency', 'Asynchronous Rust', 'Concurrency testing', 'Systems security', 'QUIC', 'Blockchain security', 'Agentic AI'],
       sameAs: [profile.links.x, profile.links.github, profile.links.sherlock, profile.links.immunefi],
     })} />
   </head>

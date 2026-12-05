@@ -43,7 +43,7 @@ const reserved = seriesOrder.filter((id) => bySeries[id].length === 0);
       <div><dt>Medium</dt><dd class="text-2xl">{count('Medium')}</dd></div>
     </dl>
 
-    <nav class="mt-8 flex flex-wrap gap-2" aria-label="Jump to target">
+    <nav class="jump mt-8" aria-label="Jump to target">
       {
         populated.map((id) => (
           <a class="chip hover:border-frost/50 hover:text-fg" href={`#${id}`}>
@@ -64,12 +64,12 @@ const reserved = seriesOrder.filter((id) => bySeries[id].length === 0);
           return a.data.title.localeCompare(b.data.title);
         });
         return (
-          <section class="mt-20 scroll-mt-24" id={id} aria-labelledby={`${id}-heading`}>
-            <div class="flex flex-wrap items-end justify-between gap-4 pb-6">
+          <section class="series scroll-mt-24" id={id} aria-labelledby={`${id}-heading`}>
+            <div class="series-head">
               <div class="flex min-w-0 items-start gap-4">
                 {meta.logo && (
-                  <span class="well grid h-12 w-12 flex-none place-items-center">
-                    <img src={meta.logo} alt="" width="26" height="26" class="h-[26px] w-[26px] object-contain" />
+                  <span class="series-logo">
+                    <img src={meta.logo} alt="" width="26" height="26" />
                   </span>
                 )}
                 <div class="min-w-0">
@@ -78,10 +78,10 @@ const reserved = seriesOrder.filter((id) => bySeries[id].length === 0);
                   <p class="mt-2 max-w-2xl text-[0.95rem] leading-relaxed text-mute">{meta.blurb}</p>
                 </div>
               </div>
-              <p class="text-sm text-mute">{sorted.length} report{sorted.length === 1 ? '' : 's'}</p>
+              <p class="mono series-count">{String(sorted.length).padStart(2, '0')} report{sorted.length === 1 ? '' : 's'}</p>
             </div>
-            <div class="grid gap-4 md:grid-cols-2">
-              {sorted.map((entry) => (
+            <ol class="f-list" data-reveal>
+              {sorted.map((entry, i) => (
                 <FindingCard
                   id={entry.id}
                   title={entry.data.title}
@@ -89,12 +89,15 @@ const reserved = seriesOrder.filter((id) => bySeries[id].length === 0);
                   severity={entry.data.severity}
                   series={entry.data.series}
                   product={entry.data.product}
+                  target={entry.data.target}
                   reach={entry.data.reach}
                   component={entry.data.component}
+                  date={entry.data.date}
                   logo={meta.logo}
+                  index={i}
                 />
               ))}
-            </div>
+            </ol>
           </section>
         );
       })
@@ -102,7 +105,7 @@ const reserved = seriesOrder.filter((id) => bySeries[id].length === 0);
 
     {
       reserved.length > 0 && (
-        <section class="panel mt-20 p-6 sm:p-8">
+        <section class="panel series mt-20 p-6 sm:p-8">
           <h2 class="h-sub">Contest and private-review writeups</h2>
           <p class="mt-2 max-w-2xl text-[0.95rem] leading-relaxed text-mute">
             {reserved.map((id) => seriesMeta[id].blurb).join(' ')}

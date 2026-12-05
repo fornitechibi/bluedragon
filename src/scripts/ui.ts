@@ -285,51 +285,6 @@ function initCodeCopy() {
   });
 }
 
-/* ---------- Contest filters with a springy pill ---------- */
-function initFilters() {
-  const group = document.querySelector<HTMLElement>('[data-filters]');
-  const list = document.querySelector<HTMLElement>('[data-contests]');
-  if (!group || !list) return;
-  const pill = group.querySelector<HTMLElement>('[data-pill]');
-  const buttons = [...group.querySelectorAll<HTMLButtonElement>('[data-filter]')];
-  const rows = [...list.querySelectorAll<HTMLElement>('[data-platform]')];
-
-  const place = (btn: HTMLButtonElement) => {
-    if (!pill) return;
-    pill.style.width = `${btn.offsetWidth}px`;
-    pill.style.transform = `translate(${btn.offsetLeft}px, ${btn.offsetTop - 4.8}px)`;
-  };
-
-  const apply = (btn: HTMLButtonElement) => {
-    const value = btn.dataset.filter;
-    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-    place(btn);
-    let i = 0;
-    rows.forEach((row) => {
-      const show = value === 'All' || row.dataset.platform === value;
-      const wasHidden = row.classList.contains('is-hidden');
-      row.classList.toggle('is-hidden', !show);
-      if (show && !reduceMotion) {
-        row.classList.add('is-entering');
-        row.style.transitionDelay = `${Math.min(i, 12) * 25}ms`;
-        requestAnimationFrame(() => requestAnimationFrame(() => row.classList.remove('is-entering')));
-        i += 1;
-      }
-      void wasHidden;
-    });
-  };
-
-  buttons.forEach((b) => b.addEventListener('click', () => apply(b)));
-  const initial = buttons.find((b) => b.getAttribute('aria-pressed') === 'true') ?? buttons[0];
-  if (initial) {
-    requestAnimationFrame(() => place(initial));
-    window.addEventListener('resize', () => {
-      const active = buttons.find((b) => b.getAttribute('aria-pressed') === 'true');
-      if (active) place(active);
-    });
-  }
-}
-
 /* ---------- Command palette (⌘K / Ctrl K / "/") ---------- */
 function initPalette() {
   const root = document.querySelector<HTMLElement>('[data-cmdk]');
@@ -433,5 +388,4 @@ initNav();
 initProgress();
 initRail();
 initCodeCopy();
-initFilters();
 initPalette();

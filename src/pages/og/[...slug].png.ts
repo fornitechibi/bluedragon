@@ -2,6 +2,7 @@ import type { APIRoute, GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
 import { advisories, cvssRating, formatDate } from '../../data/advisories';
 import { findingHref } from '../../data/findings';
+import { certifications } from '../../data/certifications';
 import { renderCard, type Card } from '../../lib/og';
 
 // One 1200x630 card per page, written to /og/<slug>.png at build time.
@@ -16,6 +17,15 @@ export const getStaticPaths = (async () => {
         eyebrow: 'Public technical reports',
         title: 'Findings, written up in full',
         subtitle: `${findings.length} reports across QUIC, sandboxes, crypto libraries, execution clients and consensus.`,
+      },
+    },
+    {
+      slug: 'certifications',
+      card: {
+        kind: 'page',
+        eyebrow: 'Credentials',
+        title: 'Certifications',
+        subtitle: `${certifications.length} credentials across blockchain security, defensive and cloud security, and industry simulations.`,
       },
     },
     {

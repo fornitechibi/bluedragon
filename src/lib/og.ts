@@ -115,14 +115,14 @@ function layout(card: Card): El {
           text({ fontFamily: 'Mono', fontSize: 20, letterSpacing: 4, color: COLORS.frost }, 'PROSPECTIVE PH.D. RESEARCHER'),
           text({ fontFamily: 'Serif', fontSize: 72, fontWeight: 600, letterSpacing: -1.5, lineHeight: 1.04, marginTop: 20 }, 'Shibi Kishore N'),
           text({ fontFamily: 'Mono', fontSize: 26, color: COLORS.dragon, marginTop: 8 }, 'aka Bluedragon'),
-          text({ fontSize: 26, color: SOFT, marginTop: 22, lineHeight: 1.35 }, 'Security researcher · Ex-Cantina triager · AI agentic engineer'),
-          row({ marginTop: 30 }, [chip('Systems security', COLORS.sec), chip('Blockchain', COLORS.chain), chip('Agentic AI', COLORS.ai)]),
+          text({ fontSize: 26, color: SOFT, marginTop: 22, lineHeight: 1.35 }, 'Concurrency & systems security · Ex-bug bounty triager · AI agentic engineer'),
+          row({ marginTop: 30 }, [chip('Concurrency', COLORS.sec), chip('Async Rust', COLORS.chain), chip('Security', COLORS.ai)]),
         ]),
         col({}, [
           row({ marginBottom: 26 }, [
             ...(
               [
-                ['100k+', 'nSLOC', COLORS.dragon],
+                ['1M+', 'nSLOC', COLORS.dragon],
                 ['2', 'Microsoft CVEs', COLORS.chain],
                 ['12', 'public reports', COLORS.ai],
                 ['5,000+', 'triaged', COLORS.frost],
